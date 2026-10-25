@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+# Data (large) - keep folders, not files
+data/raw/*
+data/processed/*
+data/*.db
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# MLflow
+mlruns/
+mlartifacts/
+# OS / IDE
+desktop.ini
+.DS_Store
+.vscode/
+.env
