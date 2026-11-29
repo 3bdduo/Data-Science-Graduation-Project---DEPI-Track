@@ -12,7 +12,7 @@ Both read small files that are committed to the repository: `models/segment_mode
 ## Run locally
 From the project root:
 
-    pip install -r requirements.txt
+    pip install -r requirements-dev.txt
     uvicorn api.main:app --reload          # http://127.0.0.1:8000/docs
     streamlit run streamlit_app/app.py     # http://localhost:8501
 

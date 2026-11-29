@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/main.py": {
+      "excludeFiles": "{notebooks/**,docs/**,sql/**,db/**,scripts/**,streamlit_app/**,data/raw/**,data/processed/**,data/exports/**,data/features/**,reports/figures/**,models/*.pkl,**/tests/**}"
+    }
+  }
+}

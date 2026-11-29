@@ -43,7 +43,7 @@ Unsupervised customer segmentation on the Dunnhumby "The Complete Journey" retai
 6. Run `python api/export_model.py` (writes `models/segment_model.json`).
 7. Run the dashboard with `streamlit run streamlit_app/app.py` and the API with `uvicorn api.main:app`. Deployment steps are in `docs/deployment/README.md`.
 
-Install the dependencies with `pip install -r requirements.txt`. Notebooks are run from the `notebooks/` folder.
+Install the dependencies with `pip install -r requirements-dev.txt`. Notebooks are run from the `notebooks/` folder.
 
 ## Key files
 - `data/results/customer_segments_results.csv`: one row per customer with all features, department shares, demographics, `cluster` and `segment_name`.
