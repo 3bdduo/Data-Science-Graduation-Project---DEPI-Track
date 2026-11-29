@@ -17,7 +17,7 @@ Unsupervised customer segmentation on the Dunnhumby "The Complete Journey" retai
       notebooks/      02_eda_feature_engineering.ipynb, 03_clustering.ipynb, 04_cluster_insights.ipynb
       streamlit_app/  Streamlit dashboard (see streamlit_app/README.md)
       api/            FastAPI service for segment prediction (see api/README.md)
-      Dockerfile, Dockerfile.streamlit, render.yaml   deployment (see docs/deployment/README.md)
+      Dockerfile, Dockerfile.streamlit, vercel.json, pyproject.toml   deployment (see docs/deployment/README.md)
       models/         kmeans_pipeline.pkl, selected_features.json
       reports/        cleaning reports, segment profiles, recommendations, figures
       docs/           one README per stage

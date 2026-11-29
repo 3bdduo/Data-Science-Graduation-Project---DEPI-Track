@@ -21,13 +21,12 @@ To let the dashboard call the local API, start the API first, then:
     API_URL=http://127.0.0.1:8000 streamlit run streamlit_app/app.py        (Linux, macOS)
     set API_URL=http://127.0.0.1:8000 && streamlit run streamlit_app/app.py  (Windows cmd)
 
-## Option 1: Render (both services, from `render.yaml`)
-1. Push the repository to GitHub.
-2. In Render choose New, Blueprint, and select the repository. It creates `segments-api` and `segments-dashboard` from `render.yaml`.
-3. After the first deploy copy the public URL of `segments-api`. In `segments-dashboard`, Environment, set `API_URL` to that URL and redeploy the dashboard.
-4. Free plans put a service to sleep when idle. The first request after a pause is slow.
+## Option 1: API on Vercel (free)
+1. Push the repository to GitHub. The repository root contains `pyproject.toml` (dependencies and the entry point `api.main:app`) and `vercel.json` (files left out of the deployment).
+2. In Vercel choose Add New, Project, and import the repository. Leave Root Directory empty and deploy.
+3. Open `https://your-project.vercel.app/health` and `/docs` to check the API.
 
-If the blueprint is not used, create each service by hand as a Web Service with the Docker runtime and set the Dockerfile path to `./Dockerfile` (API) or `./Dockerfile.streamlit` (dashboard).
+The root `requirements-dev.txt` is for local work (notebooks, dashboard, tests). It is named this way so that Vercel installs only the small dependency list from `pyproject.toml`.
 
 ## Option 2: API on Railway or any Docker host
 The `Dockerfile` listens on the port in `PORT` (8000 by default). Create a service from the repository, let it build the `Dockerfile`, and generate a public domain.
