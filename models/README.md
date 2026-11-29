@@ -1,33 +1,31 @@
-# Model card: customer segmentation
+Model card
+==========
 
-| | |
-|---|---|
-| Task | Assign a customer to one of 4 behavioral segments |
-| Algorithm | K-Means, K = 4 (`random_state` 42, `n_init` 20) |
-| Input features | `recency` (days since last purchase), `total_transactions` (visits), `total_spend` |
-| Preprocessing | `log1p` on every feature, then StandardScaler |
-| Training data | 2,500 customers of the Dunnhumby "The Complete Journey" data, 711 days, fuel / coupons / store supplies excluded |
-| Selection | Silhouette 0.32, smallest segment 410 customers, subsample ARI 0.91 (see `docs/kmeans/README.md`) |
+The model assigns a customer to one of 4 behavioral segments using three numbers: recency (days since the last purchase), total_transactions (number of visits) and total_spend.
 
-## Files
-| File | Use |
-|---|---|
-| `kmeans_pipeline.pkl` | scikit-learn pipeline (log, scaler, KMeans). Cluster numbers are the raw KMeans labels |
-| `selected_features.json` | Features, K and segment names |
-| `segment_model.json` | The same model as plain numbers (scaler mean and scale, centers, example customers). Cluster numbers follow the results files (0 = highest median spend). Used by the API and the dashboard, numpy only |
+Algorithm: K-Means with K = 4 (random_state 42, n_init 20). Preprocessing is log1p on every feature, then StandardScaler. It was trained on the 2,500 customers of the Dunnhumby "The Complete Journey" data, 711 days, with fuel, coupons and store supplies excluded. Selected with silhouette 0.32, smallest segment 410 customers and subsample ARI 0.91. How and why is in docs/kmeans/README.md.
 
-Create `segment_model.json` again after a new clustering run: `python api/export_model.py`.
 
-## Segments
-| Cluster | Name |
-|---|---|
-| 0 | Loyal High-Value |
-| 1 | Mid-Value, Cooling |
-| 2 | Recent Low-Mid Value |
-| 3 | Lapsing Low-Value |
+Files
+-----
 
-## Limits
-- Segments are defined by activity level only. Coupons, departments and demographics do not drive them.
-- Silhouette is 0.32 and neighboring segments overlap. `border_distance` in the API response shows how close a customer is to the border with the second closest segment.
-- Inputs must be measured like the training data: recency and visits over the same kind of period (about two years) and total spend in the same currency units. Customers with other observation windows are not comparable.
-- The model does not update itself. Retrain when behavior changes.
+kmeans_pipeline.pkl is the scikit-learn pipeline (log, scaler, KMeans). Its cluster numbers are the raw KMeans labels.
+
+selected_features.json holds the features, K, the cluster order and the segment names.
+
+segment_model.json is the same model as plain numbers: scaler mean and scale, cluster centers and one example customer per segment. Its cluster numbers follow the results files (0 is the highest median spend), not the raw labels of the pickle. The API, the dashboard and the website use this file, with numpy only. Create it again after a new clustering run with python api/export_model.py.
+
+
+Segments
+--------
+
+0 Loyal High-Value, 1 Mid-Value Cooling, 2 Recent Low-Mid Value, 3 Lapsing Low-Value.
+
+
+Limits
+------
+
+- The segments are defined by activity level only. Coupons, departments and demographics do not drive them.
+- Silhouette is 0.32 and neighboring segments overlap. The border_distance value in the API response shows how close a customer is to the border with the second closest segment.
+- Inputs must be measured like the training data: recency and visits over a similar period (about two years) and total spend in the same currency units. Customers with a different observation window are not comparable.
+- The model does not update itself. Retrain it when customer behavior changes.

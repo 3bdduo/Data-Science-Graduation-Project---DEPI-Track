@@ -1,63 +1,56 @@
-# Deployment
+Deployment
+==========
 
-Two services are deployed from the same GitHub repository:
+Three things are deployed from the same GitHub repository: the prediction API, the Streamlit dashboard and a Next.js website. None of them needs the raw or processed transaction data. They read only small committed files: models/segment_model.json, the reports folder and data/results.
 
-| Service | Code | Port variable | Public pages |
-|---|---|---|---|
-| API (FastAPI) | `api/`, `Dockerfile` | `PORT` | `/docs` (test the model), `/health`, `/predict` |
-| Dashboard (Streamlit) | `streamlit_app/`, `Dockerfile.streamlit` | `PORT` | the dashboard, with a "Try the model" tab |
+The model is stored as plain numbers in segment_model.json (scaler mean and scale, the four cluster centers, one example customer per segment) and the API predicts with numpy only. We did it this way so the API does not need scikit-learn or pickle files, which keeps the deployment small. The JSON is generated from the trained pipeline by python api/export_model.py.
 
-Both read small files that are committed to the repository: `models/segment_model.json`, `reports/` (profiles, recommendations, figures) and `data/results/`. They do not need `data/raw/` or `data/processed/`.
 
-## Run locally
-From the project root:
+API on Vercel
+-------------
+
+pyproject.toml at the repository root lists the dependencies (fastapi, pydantic, numpy) and the entry point api.main:app. vercel.json leaves notebooks, docs, SQL and the large data folders out of the deployment. Import the repository in Vercel, leave Root Directory empty and deploy. The root requirements file is named requirements-dev.txt on purpose, so that Vercel installs only the small list from pyproject.toml and not the notebook and dashboard libraries.
+
+Any Docker host works too (Railway for example). The Dockerfile uses python 3.11, copies only the API code, the model JSON, the segment profiles and the customer assignments, and listens on the PORT variable (8000 by default).
+
+
+Dashboard on Streamlit Community Cloud
+--------------------------------------
+
+Create an app from the repository with streamlit_app/app.py as the main file. Dependencies come from streamlit_app/requirements.txt. To let the Try the model tab call the deployed API, add API_URL = "https://your-api-url" under Advanced settings, Secrets. The tab then offers API next to Local model. Without the secret it uses the local model. There is also Dockerfile.streamlit for Docker hosting.
+
+
+Website on Vercel
+-----------------
+
+Import the same repository as a second project and set Root Directory to web. The site has the model built in, so it needs no backend.
+
+
+Running locally
+---------------
 
     pip install -r requirements-dev.txt
-    uvicorn api.main:app --reload          # http://127.0.0.1:8000/docs
-    streamlit run streamlit_app/app.py     # http://localhost:8501
+    uvicorn api.main:app --reload          (http://127.0.0.1:8000/docs)
+    streamlit run streamlit_app/app.py     (http://localhost:8501)
 
-To let the dashboard call the local API, start the API first, then:
+To point the dashboard at the local API, start the API first and set API_URL=http://127.0.0.1:8000 before running streamlit.
 
-    API_URL=http://127.0.0.1:8000 streamlit run streamlit_app/app.py        (Linux, macOS)
-    set API_URL=http://127.0.0.1:8000 && streamlit run streamlit_app/app.py  (Windows cmd)
 
-## Option 1: API on Vercel (free)
-1. Push the repository to GitHub. The repository root contains `pyproject.toml` (dependencies and the entry point `api.main:app`) and `vercel.json` (files left out of the deployment).
-2. In Vercel choose Add New, Project, and import the repository. Leave Root Directory empty and deploy.
-3. Open `https://your-project.vercel.app/health` and `/docs` to check the API.
+After deploying
+---------------
 
-The root `requirements-dev.txt` is for local work (notebooks, dashboard, tests). It is named this way so that Vercel installs only the small dependency list from `pyproject.toml`.
+Check the API with /health, /examples and a POST to /predict with recency 3, total_transactions 120 and total_spend 3500. You should get status ok, four examples and segment 0, Loyal High-Value. On the dashboard, all five tabs should load. In Try the model, choose an example and check the segment matches, then upload a small CSV with the columns recency, total_transactions and total_spend.
 
-## Option 2: API on Railway or any Docker host
-The `Dockerfile` listens on the port in `PORT` (8000 by default). Create a service from the repository, let it build the `Dockerfile`, and generate a public domain.
 
-## Option 3: Dashboard on Streamlit Community Cloud
-1. Push the repository to GitHub.
-2. Create a new app, choose the repository and set the main file path to `streamlit_app/app.py`. Dependencies are read from `streamlit_app/requirements.txt`.
-3. To test the model through the API, open Advanced settings, Secrets, and add:
+After a new clustering run
+--------------------------
 
-        API_URL = "https://your-api-url"
+Run notebooks 03 and 04, then python api/export_model.py, then commit models/segment_model.json, data/results and reports and redeploy. The website has a copy of the model numbers in web/lib/model.js, so update that too.
 
-   The "Try the model" tab then offers "API" next to "Local model". Without the secret the tab uses the local model.
 
-## Checks after deploying
-API (replace the address):
+If something breaks
+-------------------
 
-    curl https://your-api-url/health
-    curl https://your-api-url/examples
-    curl -X POST https://your-api-url/predict -H "Content-Type: application/json" \
-      -d '{"recency": 3, "total_transactions": 120, "total_spend": 3500}'
-
-Expected: `status ok`, four examples, and segment 0 "Loyal High-Value" for the last request.
-
-Dashboard: all five tabs load. In "Try the model" choose an example, check the segment shown matches the example's segment, upload a small CSV with the columns `recency`, `total_transactions`, `total_spend`.
-
-## After a new clustering run
-1. Run `notebooks/03_clustering.ipynb` and `notebooks/04_cluster_insights.ipynb`.
-2. Run `python api/export_model.py`.
-3. Commit `models/segment_model.json`, `data/results/`, `reports/` and redeploy both services.
-
-## Troubleshooting
-- `ModuleNotFoundError: api` in the dashboard: the repository root must contain `api/__init__.py` and the app must run from the repository (main file path `streamlit_app/app.py`).
-- `FileNotFoundError` for a CSV or JSON: the file is not committed. `.gitignore` excludes only `data/raw/*`, `db/config.py` and the two large transaction files.
-- The dashboard cannot reach the API: check `API_URL` has no trailing path, and that the API address answers `/health` in a browser.
+- ModuleNotFoundError: api in the dashboard means the app is not running from the repository root. The main file path must be streamlit_app/app.py and api/__init__.py must be there.
+- FileNotFoundError for a CSV or JSON means the file is not committed. .gitignore only excludes data/raw, db/config.py and the two large transaction files.
+- The dashboard cannot reach the API: API_URL should have no trailing path, and the API address should answer /health in a browser.

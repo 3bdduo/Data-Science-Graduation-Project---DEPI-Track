@@ -1,94 +1,61 @@
-# Database
+Database
+========
 
-MySQL database `dunnhumby`, loaded from the cleaned CSV files in `data/processed/`.
+The cleaned CSV files are loaded into a MySQL database called dunnhumby. SQL is where the customer-level table is defined, and the notebooks read the exported result.
 
-## Files
 
-| File | Purpose |
-|---|---|
-| `sql/00_create_tables.sql` | Creates the database and the 8 tables. Drops and recreates the tables and views, not the whole database |
-| `db/load_data.py` | Loads the 7 cleaned CSV files. Stops if a table already has rows |
-| `sql/01_keys.sql` | Fills `households`, creates indexes and foreign keys. Run once |
-| `sql/02_customer_view.sql` | `customer_view`: one row per customer |
-| `sql/03_basic_queries.sql` | Basic queries (1-8) and campaign analytics (9-12) |
-| `sql/04_department_view.sql` | `customer_department_view`: share of spend per department group |
-| `sql/05_validation.sql` | Checks with the expected values |
-| `db/db_utils.py` | `load_data()` and `load_department_view()` return the views as DataFrames |
-| `db/export_views.py` | Writes the two views to `data/exports/` |
-| `db/config.example.py` | Copy to `db/config.py` and set the MySQL password |
-| `db/er_diagram.png` | ER diagram |
+Tables
+------
 
-## How to run
-1. Run `scripts/clean_data.py` (data cleaning) so `data/processed/` is filled.
-2. Copy `db/config.example.py` to `db/config.py` and set the password.
-3. In MySQL, run `sql/00_create_tables.sql`.
-4. From the project root: `python db/load_data.py`
-5. In MySQL, run `sql/01_keys.sql`, `sql/02_customer_view.sql`, `sql/04_department_view.sql`, then `sql/05_validation.sql`.
-6. From the project root: `python db/export_views.py` (writes `data/exports/customer_view_sql.csv` and `customer_department_view.csv`).
+Eight tables: households (the master list of 2,500 customers), transaction_data (2,548,569 rows, one per product bought), product, hh_demographic (801 households), campaign_desc, campaign_table (who received which campaign), coupon and coupon_redempt.
 
-To load again, run step 3 first.
+Every table with a household_key points to households through a foreign key. transaction_data also points to product, and coupon points to product and campaign_desc. Without the households table, the demographics, campaign and redemption tables would not be linked to the transactions at all. transaction_data has a transaction_id primary key and coupon_redempt a redempt_id. There are indexes on (household_key, basket_id), (household_key, day), product_id and day, because the views and the campaign queries join on those columns constantly. The ER diagram is in db/er_diagram.png.
 
-## Tables
+Demographic columns are NULL for the 1,699 customers without demographics.
 
-| Table | Description |
-|---|---|
-| households | Master customer table (2,500), primary key `household_key` |
-| transaction_data | One row per product purchased (2,548,569), primary key `transaction_id` |
-| product | Product details, with `is_non_merch` |
-| hh_demographic | Demographics for 801 households |
-| campaign_desc | Campaigns (start and end day) |
-| campaign_table | Which households received which campaign |
-| coupon | Coupons per campaign and product |
-| coupon_redempt | Coupons redeemed by households |
 
-`household_key` in transaction_data, hh_demographic, campaign_table and coupon_redempt references `households`. Demographics exist for 801 of 2,500 households, so the demographic columns in `customer_view` are NULL for the rest.
+customer_view
+-------------
 
-## Data dictionary: customer_view
-One row per customer (2,500).
+One row per customer. These are the columns and how they are calculated:
 
-| Column | Meaning |
-|---|---|
-| household_key | Customer ID |
-| total_spend | Total amount spent |
-| total_items | Total quantity bought |
-| total_transactions | Number of visits (distinct baskets) |
-| unique_products | Number of distinct products bought |
-| active_days | Number of distinct days with a purchase |
-| avg_basket_value | total_spend / total_transactions |
-| avg_items_per_transaction | total_items / total_transactions |
-| zero_sales_transactions | Baskets with total sales = 0 |
-| last_purchase_day | Day number of the last purchase |
-| recency | Days between the last purchase and the last day in the data |
-| total_coupon_discount | Sum of coupon_disc (negative values) |
-| total_coupon_match_discount | Sum of coupon_match_disc (negative values) |
-| coupons_redeemed | Number of coupons redeemed |
-| campaigns_received | Number of campaigns the customer was targeted by |
-| age_desc, marital_status, income_desc, homeowner_desc, hh_comp_desc, household_size_desc, kid_category_desc | Demographics (NULL when not available) |
+- total_spend: sum of sales_value.
+- total_items: sum of quantity.
+- total_transactions: number of distinct baskets, so one visit counts once.
+- unique_products and active_days: distinct products and distinct days with a purchase.
+- avg_basket_value and avg_items_per_transaction: spend and items divided by visits, 4 decimals.
+- zero_sales_transactions: baskets whose total sales value is 0.
+- last_purchase_day and recency: recency is the last day in the data minus the customer's last purchase day.
+- total_coupon_discount and total_coupon_match_discount: sums of the discount columns, which are stored as negative numbers.
+- coupons_redeemed and campaigns_received: from coupon_redempt and campaign_table, 0 when there are none.
+- the seven demographic columns.
 
-## Data dictionary: customer_department_view
-One row per customer. Each column is the percentage of the customer's spend in that department group. The six columns add up to about 100.
 
-| Column | Meaning |
-|---|---|
-| grocery_pct | GROCERY |
-| produce_pct | PRODUCE |
-| meat_pct | MEAT and MEAT-PCKGD |
-| drug_gm_pct | DRUG GM |
-| deli_pct | DELI |
-| other_pct | All other departments |
+customer_department_view
+------------------------
 
-## Checks
-The view SQL and the queries were run on a SQLite copy of the cleaned data (the scripts themselves are written for MySQL). `customer_view` matches an independent pandas aggregation with zero difference on spend, items, baskets, products and active days. Expected values for `05_validation.sql` are in the comments next to each query.
+One row per customer with the percentage of their spend in six department groups: grocery, produce, meat (MEAT and MEAT-PCKGD), drug_gm, deli and other. The six columns add up to about 100. This view is only used to describe segments later.
 
-## Changes from the previous version
-1. The tables are rebuilt on the corrected cleaned data (non-merchandise rows excluded). `total_items` has no missing values now; the note about 1,436 customers with an incomplete `total_items` no longer applies.
-2. Added the `households` table and foreign keys from every table that has `household_key`. Before this, hh_demographic, campaign_table and coupon_redempt were not linked to the transactions.
-3. Added primary keys to `transaction_data` (`transaction_id`) and `coupon_redempt` (`redempt_id`).
-4. Added indexes on `(household_key, basket_id)`, `(household_key, day)`, `product_id`, `day` and on `coupon_redempt`.
-5. `00_create_tables.sql` no longer runs `DROP DATABASE`.
-6. `load_data.py` refuses to load into tables that already have rows.
-7. Query 11 (spend inside vs outside campaigns) was rewritten as one join instead of a correlated EXISTS per household-day. It returns the same result and runs in about 1.3 seconds on the SQLite copy.
-8. `quantity_clean` is no longer used. `customer_view` uses `quantity`.
-9. `recency` uses a one-row join for the last day instead of a subquery repeated per row. `avg_basket_value` and `avg_items_per_transaction` keep 4 decimals.
-10. Removed the README sentence telling K-Means to use all behavior columns from `total_spend` to `campaigns_received`. Several of them are correlated at 0.9 or more. The feature choice is in `docs/eda_features/README.md`.
-11. Added `05_validation.sql`, `config.example.py` and `export_views.py`. The ER diagram was redrawn for the new schema.
+
+Scripts and how to run them
+---------------------------
+
+Run scripts/clean_data.py first. Then copy db/config.example.py to db/config.py and set your MySQL password (config.py is gitignored). After that:
+
+1. In MySQL run sql/00_create_tables.sql. It drops and recreates tables and views but not the whole database, so it is safe to repeat.
+2. From the project root run python db/load_data.py. It refuses to load into a table that already has rows, so you cannot load twice by accident.
+3. Run sql/01_keys.sql once. It fills households, adds indexes and the foreign keys.
+4. Run sql/02_customer_view.sql and sql/04_department_view.sql, then sql/05_validation.sql.
+5. Run python db/export_views.py. It writes data/exports/customer_view_sql.csv and customer_department_view.csv, which the EDA notebook reads. These two files are already in the repository.
+
+sql/03_basic_queries.sql has 12 queries: row counts, time range, top departments and customers, coupons per campaign, and four campaign analytics queries (campaign types and reach, redemptions by campaign type, spend inside and outside campaigns, and coupon users against non-users). Query 11 is written as one join instead of a correlated subquery per household-day, which brings it down to about 1.3 seconds.
+
+db/db_utils.py has two helpers that return the views as DataFrames.
+
+
+Validation
+----------
+
+The scripts are written for MySQL, but we ran them on a SQLite copy of the cleaned data to test them. customer_view matches an independent pandas aggregation with zero difference on spend, items, baskets, products and active days. Expected values for each check in 05_validation.sql are in the comments next to the query.
+
+Features that are not in the view (visits per week, active span, department entropy, discount ratio) are calculated in the EDA notebook, because they need the first purchase date or the full department split.
