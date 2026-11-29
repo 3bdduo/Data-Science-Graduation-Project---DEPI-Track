@@ -69,20 +69,9 @@ const NAV_ITEMS = [
 ];
 
 export default function AppShell({ children }) {
-  const [theme, setTheme] = useState("light");
   const [active, setActive] = useState("predict");
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    try {
-      const current = document.documentElement.getAttribute("data-theme");
-      const saved = localStorage.getItem("theme");
-      const initial = current || saved || "light";
-      setTheme(initial);
-      document.documentElement.setAttribute("data-theme", initial);
-    } catch {}
-  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 861px)");
@@ -113,15 +102,6 @@ export default function AppShell({ children }) {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-  };
 
   const layoutClass = [
     "app-layout",
@@ -174,23 +154,11 @@ export default function AppShell({ children }) {
           <div className="sb-inner">
             <div className="sb-head">
               <div className="sb-emblem" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="7.5" cy="8.5" r="2.5" />
-                  <circle cx="16.5" cy="7.5" r="2.5" />
-                  <circle cx="12" cy="16.5" r="2.5" />
-                  <line x1="9.7" y1="9.7" x2="14.2" y2="8.2" />
-                  <line x1="8.7" y1="10.7" x2="10.8" y2="14.3" />
-                  <line x1="15.3" y1="9.8" x2="13.2" y2="14.3" />
-                </svg>
+                CS
               </div>
               <div className="sb-brand-title">Customer Segmentation</div>
               <div className="sb-brand-sub">K-Means Analytics</div>
-              <div className="sb-pill-badge">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-                <span>DEPI · Data Science</span>
-              </div>
+              <div className="sb-pill-badge">DEPI - Data Science</div>
             </div>
 
             <nav className="sb-nav">
@@ -212,32 +180,6 @@ export default function AppShell({ children }) {
                 </a>
               ))}
             </nav>
-
-            <div className="sb-bottom">
-              <div className="sb-theme-row">
-                <span className="sb-theme-text">Theme</span>
-                <button
-                  type="button"
-                  className="sky-toggle"
-                  onClick={toggleTheme}
-                  aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                  aria-pressed={theme === "dark"}
-                  title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                >
-                  <span className="sky-clouds" aria-hidden="true">
-                    <span className="sky-cloud-1" />
-                    <span className="sky-cloud-2" />
-                  </span>
-                  <span className="sky-stars" aria-hidden="true">
-                    <span className="sky-star s1" />
-                    <span className="sky-star s2" />
-                    <span className="sky-star s3" />
-                    <span className="sky-star s4" />
-                  </span>
-                  <span className="sky-orb" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
           </div>
         </aside>
 

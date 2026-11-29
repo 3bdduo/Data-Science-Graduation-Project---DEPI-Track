@@ -1,9 +1,8 @@
 /* ══════════════════════════════════════════════════════════════
-   THEME VARIABLES — Matched to Reference Light & Dark Palettes
-   (Floating Sidebar remains sleek dark navy across both themes)
+   LIGHT MODE THEME VARIABLES
+   (Floating Sidebar stays sleek dark navy)
 ══════════════════════════════════════════════════════════════ */
 :root {
-  /* Light mode — airy cool-white canvas + crisp white cards + royal blue */
   --bg:        #f4f7fb;
   --bg2:       #edf2fa;
   --card:      #ffffff;
@@ -37,35 +36,6 @@
   --tr: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark mode — deep midnight navy-black + slate-navy cards + vibrant blue */
-:root[data-theme="dark"] {
-  --bg:        #060b16;
-  --bg2:       #0b1324;
-  --card:      #0d1629;
-  --card-h:    #111c33;
-  --tx:        #e2e8f0;
-  --tx-strong: #ffffff;
-  --mut:       #8b9bb4;
-  --bd:        #19243d;
-  --bd-h:      #263659;
-  --ac:        #3b82f6;
-  --ac2:       #2563eb;
-  --ac-soft:   rgba(59, 130, 246, 0.14);
-  --ac-glow:   rgba(59, 130, 246, 0.22);
-  --amber-soft: rgba(245, 158, 11, 0.13);
-  --shadow:    0 4px 24px rgba(0, 0, 0, 0.45);
-  --shadow-h:  0 14px 36px rgba(37, 99, 235, 0.16), 0 6px 20px rgba(0, 0, 0, 0.5);
-  --bar-bg:    #17233b;
-  --inp-bg:    #080f1e;
-  --hero-grad: linear-gradient(135deg, #0d1629 0%, #0f1d38 55%, #0b1324 100%);
-  --grid-line: rgba(59, 130, 246, 0.06);
-
-  --c0: #3b82f6;
-  --c1: #f59e0b;
-  --c2: #2dd4bf;
-  --c3: #a78bfa;
-}
-
 /* ══════════════════════════════════════
    RESET & BASE
 ══════════════════════════════════════ */
@@ -84,7 +54,6 @@ body {
   color: var(--tx);
   font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.4s var(--ease), color 0.35s var(--ease);
   overflow-x: hidden;
 }
 
@@ -145,7 +114,7 @@ body {
   cursor: pointer;
   z-index: 320;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
-  transition: transform 0.28s var(--ease), background-color 0.25s ease, border-color 0.4s ease, box-shadow 0.25s ease;
+  transition: transform 0.28s var(--ease), background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .sb-collapse-btn:hover {
@@ -181,8 +150,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #60a5fa;
-  transition: width 0.32s var(--ease), height 0.32s var(--ease), margin 0.32s var(--ease);
+  color: #93c5fd;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  transition: width 0.32s var(--ease), height 0.32s var(--ease), margin 0.32s var(--ease), font-size 0.32s var(--ease);
 }
 
 .sb-brand-title {
@@ -208,7 +180,6 @@ body {
   margin: 11px auto 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 99px;
@@ -218,11 +189,6 @@ body {
   color: #94a3b8;
   white-space: nowrap;
   transition: opacity 0.22s ease;
-}
-
-.sb-pill-badge svg {
-  color: #60a5fa;
-  flex-shrink: 0;
 }
 
 /* Nav links */
@@ -281,153 +247,6 @@ body {
   transition: opacity 0.2s ease;
 }
 
-/* Bottom theme switch row (last item in sidebar) */
-.sb-bottom {
-  margin-top: auto;
-  padding: 14px 16px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.sb-theme-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 4px 2px;
-}
-
-.sb-theme-text {
-  font-size: 13px;
-  font-weight: 500;
-  color: #94a3b8;
-  white-space: nowrap;
-}
-
-/* Sky / Night Toggle Pill (zero emojis, pure CSS) */
-.sky-toggle {
-  position: relative;
-  width: 62px;
-  height: 30px;
-  padding: 0;
-  border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
-  cursor: pointer;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22), 0 2px 10px rgba(37, 99, 235, 0.25);
-  transition: background 0.4s var(--ease), border-color 0.4s ease, box-shadow 0.4s ease, transform 0.2s ease;
-}
-
-.sky-toggle:hover {
-  transform: scale(1.04);
-}
-
-.sky-toggle:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
-}
-
-:root[data-theme="dark"] .sky-toggle {
-  background: linear-gradient(135deg, #090e1c 0%, #17233f 100%);
-  border-color: rgba(148, 163, 184, 0.22);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(0, 0, 0, 0.4);
-}
-
-/* Clouds (visible in light mode) */
-.sky-clouds {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.sky-cloud-1 {
-  position: absolute;
-  right: 9px;
-  top: 7px;
-  width: 16px;
-  height: 6px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.sky-cloud-2 {
-  position: absolute;
-  right: 6px;
-  bottom: 7px;
-  width: 22px;
-  height: 7px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.65);
-}
-
-:root[data-theme="dark"] .sky-clouds {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-/* Stars (visible in dark mode) */
-.sky-stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-:root[data-theme="dark"] .sky-stars {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.sky-star {
-  position: absolute;
-  border-radius: 50%;
-  background: #ffffff;
-}
-.sky-star.s1 { width: 2.5px; height: 2.5px; top: 8px; left: 10px; opacity: 0.95; }
-.sky-star.s2 { width: 2px;   height: 2px;   top: 17px; left: 18px; opacity: 0.7; }
-.sky-star.s3 { width: 1.8px; height: 1.8px; top: 9px; left: 23px; opacity: 0.85; }
-.sky-star.s4 { width: 1.5px; height: 1.5px; bottom: 7px; left: 11px; opacity: 0.6; }
-
-/* Sun / Moon orb */
-.sky-orb {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 65%, #ea580c 100%);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.85);
-  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
-}
-
-.sky-orb::before,
-.sky-orb::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.45);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.sky-orb::before { width: 5px; height: 5px; top: 5px; left: 11px; }
-.sky-orb::after  { width: 3.5px; height: 3.5px; bottom: 5px; left: 6px; }
-
-:root[data-theme="dark"] .sky-orb {
-  transform: translateX(32px);
-  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 70%, #cbd5e1 100%);
-  box-shadow: 0 0 12px rgba(241, 245, 249, 0.65);
-}
-
-:root[data-theme="dark"] .sky-orb::before,
-:root[data-theme="dark"] .sky-orb::after {
-  opacity: 1;
-}
-
 /* Collapsed sidebar state on desktop */
 @media (min-width: 861px) {
   .sidebar-collapsed .sidebar {
@@ -439,13 +258,13 @@ body {
   .sidebar-collapsed .sb-emblem {
     width: 42px;
     height: 42px;
+    font-size: 13.5px;
     margin-bottom: 0;
   }
   .sidebar-collapsed .sb-brand-title,
   .sidebar-collapsed .sb-brand-sub,
   .sidebar-collapsed .sb-pill-badge,
-  .sidebar-collapsed .sb-link-label,
-  .sidebar-collapsed .sb-theme-text {
+  .sidebar-collapsed .sb-link-label {
     display: none;
   }
   .sidebar-collapsed .sb-link {
@@ -454,18 +273,6 @@ body {
   }
   .sidebar-collapsed .sb-link:hover {
     transform: none;
-  }
-  .sidebar-collapsed .sb-bottom {
-    padding: 14px 8px 18px;
-  }
-  .sidebar-collapsed .sb-theme-row {
-    justify-content: center;
-  }
-  .sidebar-collapsed .sky-toggle {
-    width: 54px;
-  }
-  :root[data-theme="dark"] .sidebar-collapsed .sky-orb {
-    transform: translateX(24px);
   }
 }
 
@@ -573,10 +380,9 @@ header {
   padding: 36px 40px;
   overflow: hidden;
   box-shadow: var(--shadow);
-  transition: background 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
-/* Subtle architectural geometry in hero background */
 .hero-pattern {
   position: absolute;
   inset: 0;
@@ -612,26 +418,16 @@ header {
 }
 
 .hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-block;
   background: var(--ac-soft);
-  border: 1px solid rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(37, 99, 235, 0.2);
   color: var(--ac);
   border-radius: 99px;
-  padding: 5px 13px;
+  padding: 5px 14px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2px;
   margin-bottom: 16px;
-}
-
-.hero-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ac);
-  box-shadow: 0 0 8px var(--ac);
 }
 
 .hero-title {
@@ -671,20 +467,14 @@ header {
 .hero-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   background: var(--card);
   border: 1px solid var(--bd);
   border-radius: 10px;
-  padding: 7px 13px;
+  padding: 7px 14px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--tx);
   transition: var(--tr);
-}
-
-.hero-pill svg {
-  color: var(--ac);
-  flex-shrink: 0;
 }
 
 .hero-pill:hover {
@@ -707,23 +497,7 @@ section {
 }
 
 .sec-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin: 0 0 18px;
-}
-
-.sec-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--ac-soft);
-  color: var(--ac);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1px solid rgba(59, 130, 246, 0.16);
 }
 
 .sec-head h2 {
@@ -737,7 +511,7 @@ section {
 .sec-sub {
   font-size: 13px;
   color: var(--mut);
-  margin: 2px 0 0;
+  margin: 4px 0 0;
 }
 
 p { margin: 0 0 10px; }
@@ -819,7 +593,7 @@ textarea {
   color: var(--tx-strong);
   font: inherit;
   outline: none;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.35s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 input[type=number]:focus,
@@ -934,7 +708,7 @@ input[type=range]::-moz-range-thumb {
 
 .preset-btn {
   font-size: 12.5px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: 99px;
   background: var(--inp-bg);
 }
@@ -944,20 +718,12 @@ input[type=range]::-moz-range-thumb {
   border-color: var(--ac);
 }
 
-.seg-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
 /* ══════════════════════════════════════
    BADGE & KPIs
 ══════════════════════════════════════ */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   color: #ffffff;
   padding: 4px 12px;
   border-radius: 99px;
@@ -1129,23 +895,12 @@ li {
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--ac-soft);
-  border: 1px solid rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(37, 99, 235, 0.2);
   font-size: 13px;
   color: var(--tx);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.callout svg {
-  color: var(--ac);
-  flex-shrink: 0;
 }
 
 .border-alert {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   color: var(--c1);
   font-weight: 600;
 }
@@ -1158,15 +913,6 @@ code {
   font-size: 12.5px;
   color: var(--ac);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.result-appear {
-  animation: slidein 0.36s var(--ease) both;
-}
-
-@keyframes slidein {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
 }
 
 footer {
