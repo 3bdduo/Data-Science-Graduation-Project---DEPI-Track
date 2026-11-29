@@ -1,18 +1,17 @@
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-.ipynb_checkpoints/
-# Data (large) - keep folders, not files
+# raw data and the large cleaned file are not committed (GitHub limit is 100 MB per file)
 data/raw/*
-data/processed/*
-data/*.db
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-# MLflow
-mlruns/
-mlartifacts/
+!data/raw/README.md
+data/processed/transactions_clean.csv
+data/processed/transactions_excluded.csv
+
+# local database credentials
+db/config.py
+
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+
 # OS / IDE
 desktop.ini
 .DS_Store

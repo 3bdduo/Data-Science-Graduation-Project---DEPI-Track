@@ -1,0 +1,21 @@
+{
+  "features": [
+    "recency",
+    "total_transactions",
+    "total_spend"
+  ],
+  "log_columns": [
+    "recency",
+    "total_transactions",
+    "total_spend"
+  ],
+  "k": 4,
+  "random_state": 42,
+  "cluster_order": "0 = highest median total_spend",
+  "segment_names": {
+    "0": "Loyal High-Value",
+    "1": "Mid-Value, Cooling",
+    "2": "Recent Low-Mid Value",
+    "3": "Lapsing Low-Value"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "features": [
+    "recency",
+    "total_transactions",
+    "total_spend"
+  ],
+  "use_log": [
+    true,
+    true,
+    true
+  ],
+  "mean": [
+    2.104682900536594,
+    4.2061535750083845,
+    7.475274186877052
+  ],
+  "scale": [
+    1.478038609663803,
+    0.9620849524282071,
+    1.135873920138115
+  ],
+  "centers": [
+    [
+      -0.7588923329,
+      0.9260601676,
+      0.8866337049
+    ],
+    [
+      0.6625702522,
+      -0.0305747186,
+      0.1002617281
+    ],
+    [
+      -0.6078490841,
+      -0.3465326438,
+      -0.4162169533
+    ],
+    [
+      1.2892875488,
+      -1.5083264152,
+      -1.5553179536
+    ]
+  ],
+  "segment_names": {
+    "0": "Loyal High-Value",
+    "1": "Mid-Value, Cooling",
+    "2": "Recent Low-Mid Value",
+    "3": "Lapsing Low-Value"
+  },
+  "examples": {
+    "0": {
+      "recency": 2.0,
+      "total_transactions": 160.0,
+      "total_spend": 5200.5
+    },
+    "1": {
+      "recency": 22.0,
+      "total_transactions": 66.0,
+      "total_spend": 1858.45
+    },
+    "2": {
+      "recency": 2.0,
+      "total_transactions": 46.0,
+      "total_spend": 1078.37
+    },
+    "3": {
+      "recency": 50.0,
+      "total_transactions": 15.0,
+      "total_spend": 279.2
+    }
+  }
+}

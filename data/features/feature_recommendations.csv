@@ -1,0 +1,18 @@
+feature,skew_before,skew_after_log,needs_log,needs_scaling,most_correlated_with,max_correlation,recommendation
+total_spend,2.13,-0.66,Yes,Yes,total_items,0.98,RECOMMENDED (Monetary). أعلى ارتباط مع باقي مجموعة الـ RFM بعد الـ log: 0.84
+total_items,1.96,-0.73,Yes,Yes,total_spend,0.98,مكرر مع total_spend (0.98). للوصف بس
+total_transactions,3.69,-0.43,Yes,Yes,active_days,0.99,RECOMMENDED (Frequency). أعلى ارتباط مع باقي مجموعة الـ RFM بعد الـ log: 0.84
+unique_products,1.36,-0.88,Yes,Yes,total_items,0.97,مكرر مع total_items (0.97). للوصف بس
+active_days,1.77,-0.59,Yes,Yes,total_transactions,0.99,مكرر. نفس total_transactions تقريباً (0.99)
+avg_basket_value,1.73,-0.16,Yes,Yes,avg_items_per_transaction,0.93,حجم الفاتورة. مرشح للإضافة على الـ RFM لكن بيخفض الـ silhouette (جدول القسم 10). للوصف
+avg_items_per_transaction,1.64,-0.15,Yes,Yes,avg_basket_value,0.93,مكرر مع avg_basket_value (0.93)
+recency,5.46,0.46,Yes,Yes,active_span_days,0.58,RECOMMENDED (Recency). أعلى ارتباط مع باقي مجموعة الـ RFM بعد الـ log: 0.57
+zero_sales_transactions,25.21,21.19,Yes,Yes,campaigns_received,0.06,100% من العملاء صفر، skewness عالي حتى بعد log. نشيله
+coupon_discount_amount,5.77,0.7,Yes,Yes,coupon_match_discount_amount,0.83,حساسية العميل للكوبونات. 30% صفر. للوصف
+coupon_match_discount_amount,6.12,1.76,Yes,Yes,coupon_discount_amount,0.83,مكرر مع coupon_discount_amount (0.83)
+coupons_redeemed,5.55,2.63,Yes,Yes,coupon_match_discount_amount,0.63,83% من العملاء صفر. ضعيف للـ KMeans
+campaigns_received,1.07,0.14,Yes,Yes,total_spend,0.79,مرتبط بحجم النشاط (0.79 مع total_spend). للوصف
+baskets_per_week,3.81,1.02,Yes,Yes,total_transactions,0.92,مكرر مع total_transactions (0.92)
+active_span_days,-3.82,-3.82,No,Yes,recency,0.58,مرتبط بالـ recency (-0.58 بعد log للـ recency و -0.84 على القيم الأصلية). نفس المعلومة تقريباً
+dept_entropy,-0.77,-0.77,No,Yes,unique_products,0.29,تنوع المشتريات بين الأقسام. أعلى ارتباط 0.29. للوصف
+disc_ratio,0.86,0.86,No,Yes,coupon_discount_amount,0.29,نسبة الخصم من السعر. أعلى ارتباط 0.29. للوصف

@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+WORKDIR /app
+
+COPY streamlit_app/requirements.txt streamlit_app/requirements.txt
+RUN pip install --no-cache-dir -r streamlit_app/requirements.txt
+
+COPY api/__init__.py api/model.py api/
+COPY streamlit_app streamlit_app
+COPY models/segment_model.json models/
+COPY reports reports
+COPY data/results data/results
+
+ENV PORT=8501
+EXPOSE 8501
+CMD ["sh", "-c", "streamlit run streamlit_app/app.py --server.port ${PORT} --server.address 0.0.0.0 --server.headless true"]

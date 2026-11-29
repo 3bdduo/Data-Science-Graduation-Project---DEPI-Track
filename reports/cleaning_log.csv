@@ -1,0 +1,14 @@
+table,step,rows_before,rows_after,rows_affected,note
+product,drop duplicate product_id,92353,92353,0,
+transactions,load + type casting,2595732,2595732,0,
+transactions,drop exact duplicates,2595732,2595732,0,
+transactions,exclude: zero_quantity,2595732,2581266,14466,sales value removed = 19.28
+transactions,exclude: non_merchandise,2581266,2548569,32697,"sales value removed = 681,624.17"
+transactions,flag zero-sales rows (kept),2548569,2548569,0,"3,994 flagged"
+transactions,flag quantity outliers (> 23) (kept),2548569,2548569,0,247 flagged
+demographics,drop duplicate household_key,801,801,0,
+demographics,map marital code A/B/U to Married/Single/Unknown,801,801,0,
+campaign_desc,type casting + duration_days,30,30,0,
+campaign_table,drop duplicates,7208,7208,0,
+coupon,drop exact duplicates,124548,119384,5164,
+coupon_redempt,drop exact duplicates,2318,2318,0,

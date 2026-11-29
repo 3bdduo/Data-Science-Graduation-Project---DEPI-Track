@@ -1,0 +1,24 @@
+check,value
+non-merchandise products,689
+rows with negative quantity or sales_value,0
+max quantity after cleaning,144
+max sales_value after cleaning,631.8
+clean transaction rows,2548569
+households in clean transactions,2500
+day range,1-711
+rows after de-duplication = clean rows + excluded rows,PASS
+transactions.product_id in product,PASS
+no non-merchandise rows left in transactions,PASS
+no zero or negative quantity left,PASS
+no negative sales_value,PASS
+no duplicate rows in transactions,PASS
+demographics.household_key in transactions,PASS
+campaign_table.household_key in transactions,PASS
+campaign_table.campaign in campaign_desc,PASS
+coupon.campaign in campaign_desc,PASS
+coupon.product_id in product,PASS
+coupon_redempt.household_key in transactions,PASS
+coupon_redempt.campaign in campaign_desc,PASS
+households with demographics,801
+households without demographics,1699
+households with 2 or fewer baskets,10

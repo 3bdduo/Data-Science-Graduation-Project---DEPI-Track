@@ -1,0 +1,5 @@
+cluster,segment_name,recency,total_transactions,total_spend,avg_basket_value,baskets_per_week,active_span_days,coupon_discount_amount,coupons_redeemed,campaigns_received,dept_entropy,disc_ratio,customer_count
+0,Loyal High-Value,2.67,187.76,5602.08,35.23,2.02,644.69,25.87,2.23,5.84,1.42,0.16,887
+1,"Mid-Value, Cooling",30.93,72.3,2305.0,35.82,0.82,616.7,9.43,0.39,2.32,1.4,0.17,688
+2,Recent Low-Mid Value,3.32,53.04,1280.86,27.3,0.58,640.73,4.7,0.14,0.79,1.39,0.17,515
+3,Lapsing Low-Value,99.3,17.98,393.4,26.33,0.25,538.67,0.98,0.0,0.06,1.28,0.16,410

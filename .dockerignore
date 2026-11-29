@@ -1,0 +1,13 @@
+data/raw
+data/processed
+data/exports
+data/features
+notebooks
+docs
+sql
+db
+scripts
+models/*.pkl
+**/__pycache__
+**/tests
+.git
