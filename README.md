@@ -1,5 +1,11 @@
 # Customer Segmentation and Campaign Analytics
 
+## Live Demo
+- Dashboard: https://customer-segmentation-depi.streamlit.app
+- API docs: https://data-science-graduation-project-dep.vercel.app/docs
+
+
+
 Unsupervised customer segmentation on the Dunnhumby "The Complete Journey" retail data (2,500 households, 711 days). The pipeline cleans the transactions, builds customer-level features in SQL and pandas, clusters customers with K-Means and prepares the files for the insights and the dashboard.
 
 ## Project structure
