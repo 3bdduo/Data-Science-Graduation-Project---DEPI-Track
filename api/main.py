@@ -38,6 +38,27 @@ for row in read_csv(ROOT / "reports" / "segment_profiles.csv"):
     }
 assignments = {int(r["household_key"]): r for r in read_csv(ROOT / "data" / "results" / "customer_clusters.csv")}
 
+# Observed ranges in the training data (data/features/features_clustering.csv).
+# Predictions outside them are extrapolations far from anything the model saw.
+TRAINING_RANGES = {
+    "recency": (0.0, 657.0),
+    "total_transactions": (1.0, 1206.0),
+    "total_spend": (8.17, 26210.81),
+}
+
+
+def range_warnings(c: "Customer") -> list:
+    warnings = []
+    for field, (lo, hi) in TRAINING_RANGES.items():
+        v = getattr(c, field)
+        if v < lo or v > hi:
+            warnings.append(
+                f"{field}={v} is outside the training range [{lo}, {hi}]; "
+                "this segment is an extrapolation. Inputs should be measured over "
+                "a similar period (about two years) as the training data."
+            )
+    return warnings
+
 app = FastAPI(title="Customer Segmentation API",
               description="Predicts the customer segment (4 segments) from recency, visits and spend.",
               version="1.0")
@@ -59,6 +80,7 @@ class Batch(BaseModel):
 def predict(c: Customer):
     out = model.predict_one(**c.model_dump())
     out["profile"] = profiles.get(out["cluster"])
+    out["warnings"] = range_warnings(c)
     return out
 
 

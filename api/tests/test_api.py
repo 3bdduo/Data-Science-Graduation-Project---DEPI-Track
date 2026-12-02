@@ -29,6 +29,16 @@ def test_predict():
     r = client.post("/predict", json={"recency": 3, "total_transactions": 120, "total_spend": 3500})
     assert r.status_code == 200
     assert r.json()["cluster"] == 0 and r.json()["segment_name"] == "Loyal High-Value"
+    assert r.json()["warnings"] == []
+
+
+def test_predict_outside_training_range_warns():
+    r = client.post("/predict", json={"recency": 3, "total_transactions": 120, "total_spend": 100000})
+    assert r.status_code == 200
+    assert any("total_spend" in w for w in r.json()["warnings"])
+    # in-range extreme of the same field does not warn
+    r = client.post("/predict", json={"recency": 3, "total_transactions": 120, "total_spend": 26000})
+    assert r.json()["warnings"] == []
 
 
 def test_predict_validation():

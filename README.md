@@ -65,6 +65,8 @@ Things to know about the data
 -----------------------------
 
 - day is a relative index from 1 to 711, not a calendar date.
-- Demographics cover 801 of 2,500 households. They describe segments, they do not build them.
+- Demographics cover 801 of 2,500 households. They describe segments, they do not build them. The 801 are a biased subset: none of them falls in segment 3 (Lapsing Low-Value), so demographic comparisons cover segments 0 to 2 only and households that answer demographic surveys are the more engaged ones.
 - transactions_clean.csv is 163 MB and is not committed. Recreate it with scripts/clean_data.py.
 - The model only knows activity level. Inputs for new customers must be measured over a similar period (about two years) and in the same currency units.
+- Totals are measured over the whole 711-day window, so they mix tenure with value: a household that appears late in the data has less time to accumulate visits and spend and looks lower-value than it may be. Part of segment 2's growth (+27.9% in the last 13 weeks) is this ramp-up, not only real growth. Read total_spend and total_transactions as "over the period", not as a rate.
+- "Lapsing Low-Value" describes the median customer of segment 3 (recency 53 days), not every customer in it: a quarter of the segment bought within the last 25 days and a few on the last day. The win-back recommendation therefore targets only the 131 customers absent for more than 90 days, not the whole segment.
